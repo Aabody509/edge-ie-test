@@ -4,18 +4,19 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11">
 </head>
 <body>
-    <h1>Zone Elevation Test - IPv6</h1>
+    <h1>COM Object Test - ADODB.Stream</h1>
     <script>
-        // بعض إصدارات IE تعامل IPv6 loopback كـ Local
         try {
-            var xhr = new XMLHttpRequest();
-            xhr.open("GET", "http://[::1]/", false);
-            xhr.send();
-            if (xhr.status === 200) {
-                document.write("<p style='color:red'>VULNERABLE: IPv6 loopback accessible!</p>");
-            }
+            var stream = new ActiveXObject("ADODB.Stream");
+            stream.Type = 2; // Text
+            stream.Charset = "utf-8";
+            stream.Open();
+            stream.WriteText("IE Mode ADODB Test");
+            stream.SaveToFile("C:\\Users\\Public\\test.txt", 2);
+            stream.Close();
+            document.write("<p style='color:red'>VULNERABLE: File write successful!</p>");
         } catch (e) {
-            document.write("<p>IPv6 blocked: " + e.message + "</p>");
+            document.write("<p>ADODB blocked: " + e.message + "</p>");
         }
     </script>
 </body>
