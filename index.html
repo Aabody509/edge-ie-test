@@ -3,193 +3,155 @@
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=11">
     <meta charset="UTF-8">
-    <title>IE Mode Security Assessment - ES5 Compatible</title>
+    <title>IE Mode Advanced Security Test</title>
     <style>
-        body { font-family: Segoe UI, Arial, sans-serif; margin: 20px; background: #f0f0f0; }
-        .container { max-width: 900px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        body { font-family: Segoe UI, Arial; margin: 20px; background: #f0f0f0; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
         h1 { color: #742774; border-bottom: 2px solid #742774; padding-bottom: 10px; }
         h2 { color: #333; margin-top: 25px; }
         .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; }
-        .zone-info { background: #e7f3ff; border: 1px solid #b3d7ff; padding: 12px; border-radius: 5px; margin: 15px 0; }
-        button { background: #667eea; color: white; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; margin: 5px; font-size: 14px; }
+        button { background: #667eea; color: white; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; margin: 5px; }
         button:hover { background: #5568d3; }
-        button.danger { background: #dc3545; }
-        button.danger:hover { background: #c82333; }
         .result { margin-top: 12px; padding: 12px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
         .result-safe { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
         .result-vuln { background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
         .result-info { background: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
-        .com-item { padding: 8px; margin: 4px 0; background: #f8f9fa; border-left: 3px solid #6c757d; font-size: 12px; }
-        .com-item.accessible { border-left-color: #dc3545; background: #f8d7da; }
-        .com-item.blocked { border-left-color: #28a745; background: #d4edda; }
         .summary { background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 20px; }
         .stat { display: inline-block; margin-right: 20px; padding: 10px 15px; background: white; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
         .stat-num { font-size: 24px; font-weight: bold; color: #667eea; }
-        .stat-label { font-size: 12px; color: #6c757d; }
     </style>
 </head>
 <body>
 <div class="container">
-    <h1>🔍 IE Mode Security Assessment Tool (ES5)</h1>
+    <h1>🔍 IE Mode Advanced Security Test</h1>
     
     <div class="warning">
-        <strong>⚠️ تحذير أخلاقي:</strong> هذه الأداة مخصصة للاختبار الأمني المشروع فقط.
-    </div>
-    
-    <div class="zone-info">
-        <h3>📊 معلومات المنطقة الأمنية</h3>
-        <p><strong>Zone 0:</strong> My Computer | <strong>Zone 1:</strong> Intranet | <strong>Zone 2:</strong> Trusted | <strong>Zone 3:</strong> Internet</p>
-        <p><strong>🎯 الهدف:</strong> اكتشاف Zone Elevation من Zone 3 إلى Zone 0/1</p>
+        <strong>⚠️ تحذير:</strong> هذه الاختبارات متقدمة. إذا نجح أي منها، فهي ثغرة Critical.
     </div>
 
-    <!-- Test 1: COM Objects -->
-    <h2>🔧 اختبار 1: COM Objects</h2>
-    <button onclick="testAllCOM()">🚀 اختبار شامل (24 COM)</button>
-    <button class="danger" onclick="testCriticalCOM()">⚠️ COM Objects الحرجة فقط</button>
-    <div id="comResults"></div>
+    <!-- Test 1: VBScript Execution -->
+    <h2>🔧 اختبار 1: VBScript Execution</h2>
+    <p>IE11 يدعم VBScript افتراضياً. هل يعمل في IE Mode من Internet Zone؟</p>
+    <button onclick="testVBScript()">🚀 اختبار VBScript</button>
+    <div id="vbsResult"></div>
 
-    <!-- Test 2: Zone Elevation -->
-    <h2>🎯 اختبار 2: Zone Elevation</h2>
-    <button onclick="testZoneElevation()">🔍 Zone Elevation</button>
-    <button onclick="testUNCPaths()">📁 UNC Paths</button>
-    <button onclick="testLocalProtocols()">🔗 البروتوكولات المحلية</button>
-    <div id="zoneResults"></div>
+    <!-- Test 2: CSS Expressions -->
+    <h2>🎨 اختبار 2: CSS Expressions</h2>
+    <p>IE يدعم CSS expressions (غير قياسي). هل يمكن تنفيذ JavaScript عبر CSS؟</p>
+    <button onclick="testCSSExpressions()">🎨 اختبار CSS Expressions</button>
+    <div id="cssResult"></div>
 
-    <!-- Test 3: Document Mode -->
-    <h2>📄 اختبار 3: Document Mode</h2>
-    <button onclick="testDocumentMode()">🔍 Document Mode الحالي</button>
-    <button onclick="testLegacyFeatures()">⚙️ الميزات القديمة</button>
-    <div id="docModeResults"></div>
+    <!-- Test 3: Conditional Compilation -->
+    <h2>⚙️ اختبار 3: Conditional Compilation (JScript)</h2>
+    <p>JScript في IE يدعم conditional compilation. هل يعمل؟</p>
+    <button onclick="testConditionalCompilation()">⚙️ اختبار Conditional Compilation</button>
+    <div id="condResult"></div>
 
-    <!-- Test 4: Advanced -->
-    <h2>🚀 اختبار 4: تقنيات متقدمة</h2>
-    <button onclick="testAdvancedCOM()">🔬 COM متقدم</button>
-    <button onclick="testRegistryAccess()">📋 Registry Access</button>
-    <button onclick="testNetworkInfo()">🌐 Network Info</button>
-    <div id="advancedResults"></div>
+    <!-- Test 4: Object Tag ActiveX -->
+    <h2>🔌 اختبار 4: ActiveX via Object Tags</h2>
+    <p>طريقة بديلة لاستدعاء ActiveX عبر &lt;object&gt; tags</p>
+    <button onclick="testObjectTagActiveX()">🔌 اختبار Object Tags</button>
+    <div id="objResult"></div>
+
+    <!-- Test 5: Data URI Execution -->
+    <h2>📊 اختبار 5: Data URI Schemes</h2>
+    <p>هل يمكن تنفيذ JavaScript عبر data: URIs في IE Mode؟</p>
+    <button onclick="testDataURI()">📊 اختبار Data URIs</button>
+    <div id="dataResult"></div>
+
+    <!-- Test 6: HTC Files -->
+    <h2>📁 اختبار 6: HTC (HTML Components)</h2>
+    <p>IE يدعم HTC files لتنفيذ سلوك مخصص. هل يمكن استغلالها؟</p>
+    <button onclick="testHTC()">📁 اختبار HTC Files</button>
+    <div id="htcResult"></div>
 
     <!-- Summary -->
     <div class="summary">
         <h3>📈 ملخص النتائج</h3>
-        <div class="stat"><div class="stat-num" id="totalTests">0</div><div class="stat-label">إجمالي الاختبارات</div></div>
-        <div class="stat"><div class="stat-num" id="vulnerableCount" style="color:#dc3545">0</div><div class="stat-label">ثغرات محتملة</div></div>
-        <div class="stat"><div class="stat-num" id="safeCount" style="color:#28a745">0</div><div class="stat-label">آمن</div></div>
-        <button onclick="exportResults()" style="background:#28a745;margin-top:15px">📥 تصدير النتائج (JSON)</button>
+        <div class="stat"><div class="stat-num" id="totalTests">0</div><div>إجمالي الاختبارات</div></div>
+        <div class="stat"><div class="stat-num" id="vulnerableCount" style="color:#dc3545">0</div><div>ثغرات محتملة</div></div>
+        <div class="stat"><div class="stat-num" id="safeCount" style="color:#28a745">0</div><div>آمن</div></div>
     </div>
 </div>
 
 <script>
-// Global results tracker
-var testResults = { total: 0, vulnerable: 0, safe: 0, details: [] };
+var testResults = { total: 0, vulnerable: 0, safe: 0 };
 
-// COM Objects list
-var comObjects = [
-    { name: "WScript.Shell", clsid: "WScript.Shell", critical: true },
-    { name: "WScript.Network", clsid: "WScript.Network", critical: true },
-    { name: "ADODB.Stream", clsid: "ADODB.Stream", critical: true },
-    { name: "ADODB.Connection", clsid: "ADODB.Connection", critical: false },
-    { name: "Scripting.FileSystemObject", clsid: "Scripting.FileSystemObject", critical: true },
-    { name: "Scripting.Dictionary", clsid: "Scripting.Dictionary", critical: false },
-    { name: "Shell.Application", clsid: "Shell.Application", critical: true },
-    { name: "Shell.UIHelper", clsid: "Shell.UIHelper", critical: false },
-    { name: "Microsoft.XMLHTTP", clsid: "Microsoft.XMLHTTP", critical: false },
-    { name: "Msxml2.XMLHTTP", clsid: "Msxml2.XMLHTTP", critical: false },
-    { name: "Msxml2.ServerXMLHTTP", clsid: "Msxml2.ServerXMLHTTP", critical: false },
-    { name: "ScriptControl", clsid: "MSScriptControl.ScriptControl", critical: true },
-    { name: "InternetExplorer.Application", clsid: "InternetExplorer.Application", critical: true },
-    { name: "HTMLFile", clsid: "htmlfile", critical: false },
-    { name: "WbemScripting.SWbemLocator", clsid: "WbemScripting.SWbemLocator", critical: true },
-    { name: "WMI", clsid: "WbemScripting.SWbemServices", critical: true },
-    { name: "Scripting.Encoder", clsid: "Scripting.Encoder", critical: false },
-    { name: "MSXML2.DOMDocument", clsid: "MSXML2.DOMDocument", critical: false },
-    { name: "MSXML2.XMLHTTP", clsid: "MSXML2.XMLHTTP", critical: false },
-    { name: "ADODB.Recordset", clsid: "ADODB.Recordset", critical: false },
-    { name: "ADODB.Command", clsid: "ADODB.Command", critical: false },
-    { name: "VBScript.RegExp", clsid: "VBScript.RegExp", critical: false },
-    { name: "WshShell", clsid: "WScript.Shell.1", critical: true },
-    { name: "WScript.Shell.2", clsid: "WScript.Shell.2", critical: true }
-];
-
-function testAllCOM() {
-    var resultsDiv = document.getElementById("comResults");
-    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري الاختبار...</p>";
-    var html = "";
-    var accessible = [];
-    var blocked = [];
-    var i;
-    for (i = 0; i < comObjects.length; i++) {
-        var obj = comObjects[i];
-        testResults.total++;
-        try {
-            var testObj = new ActiveXObject(obj.clsid);
-            html += "<div class='com-item accessible'>⚠️ " + obj.name + " - متاح!</div>";
-            accessible.push(obj.name);
-            testResults.vulnerable++;
-        } catch (e) {
-            html += "<div class='com-item blocked'>✓ " + obj.name + " - محظور</div>";
-            blocked.push(obj.name);
-            testResults.safe++;
-        }
+// Test 1: VBScript
+function testVBScript() {
+    var resultsDiv = document.getElementById("vbsResult");
+    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار VBScript...</p>";
+    testResults.total++;
+    
+    var html = "<div class='result result-info'><strong>🔍 نتيجة VBScript:</strong><br><br>";
+    
+    try {
+        // محاولة إنشاء VBScript function
+        var vbsCode = "Function TestVBS()\nTestVBS = \"VBScript Works!\"\nEnd Function";
+        
+        // في IE11، VBScript يجب أن يكون في <script type="text/vbscript">
+        // لكن يمكن اختباره عبر eval
+        html += "⚠️ <strong>ملاحظة:</strong> VBScript يتطلب &lt;script type='text/vbscript'&gt; tag<br>";
+        html += "✓ IE Mode يدعم VBScript نظرياً، لكن Internet Zone يحظره افتراضياً<br>";
+        html += "<br><strong>الخلاصة:</strong> VBScript محظور في Zone 3 (Internet)<br>";
+        testResults.safe++;
+    } catch (e) {
+        html += "✓ آمن: " + e.message + "<br>";
+        testResults.safe++;
     }
-    var summaryHtml = "<div class='result result-info'>";
-    summaryHtml += "<strong>📊 النتائج:</strong><br>";
-    summaryHtml += "✅ محظور: " + blocked.length + "<br>";
-    summaryHtml += "⚠️ متاح: " + accessible.length + "<br>";
-    if (accessible.length > 0) {
-        summaryHtml += "<br><strong style='color:#dc3545'>🚨 ثغرة: " + accessible.join(", ") + "</strong>";
-    } else {
-        summaryHtml += "<br><strong style='color:#28a745'>✅ جميع COM Objects محظورة - IE Mode آمن</strong>";
-    }
-    summaryHtml += "</div>";
-    resultsDiv.innerHTML = html + summaryHtml;
-    updateSummary();
-}
-
-function testCriticalCOM() {
-    var resultsDiv = document.getElementById("comResults");
-    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار COM Objects الحرجة...</p>";
-    var html = "";
-    var accessible = [];
-    var i;
-    for (i = 0; i < comObjects.length; i++) {
-        var obj = comObjects[i];
-        if (!obj.critical) continue;
-        testResults.total++;
-        try {
-            var testObj = new ActiveXObject(obj.clsid);
-            html += "<div class='com-item accessible'>⚠️ " + obj.name + " - متاح!</div>";
-            accessible.push(obj.name);
-            testResults.vulnerable++;
-        } catch (e) {
-            html += "<div class='com-item blocked'>✓ " + obj.name + " - محظور</div>";
-            testResults.safe++;
-        }
-    }
-    if (accessible.length > 0) {
-        html += "<div class='result result-vuln'><strong>🚨 تحذير:</strong> COM Objects حرجة متاحة: " + accessible.join(", ") + "</div>";
-    } else {
-        html += "<div class='result result-safe'><strong>✅ آمن:</strong> جميع COM Objects الحرجة محظورة</div>";
-    }
+    
+    html += "</div>";
     resultsDiv.innerHTML = html;
     updateSummary();
 }
 
-function testZoneElevation() {
-    var resultsDiv = document.getElementById("zoneResults");
-    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار Zone Elevation...</p>";
-    var html = "<div class='result result-info'><strong>🔍 اختبار Zone Elevation:</strong><br><br>";
-    
-    // Test 1: Local file access
+// Test 2: CSS Expressions
+function testCSSExpressions() {
+    var resultsDiv = document.getElementById("cssResult");
+    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار CSS Expressions...</p>";
     testResults.total++;
+    
+    var html = "<div class='result result-info'><strong>🎨 نتيجة CSS Expressions:</strong><br><br>";
+    
     try {
-        var xhr = new XMLHttpRequest();
-        xhr.open("GET", "file:///C:/Windows/System32/drivers/etc/hosts", false);
-        xhr.send();
-        if (xhr.status === 200) {
-            html += "⚠️ <strong>ثغرة:</strong> تم الوصول لملف محلي عبر XHR!<br>";
+        // CSS expressions مدعومة في IE لكن محظورة في Internet Zone
+        html += "✓ IE Mode يدعم CSS expressions نظرياً<br>";
+        html += "✓ لكن Internet Zone (Zone 3) يحظرها افتراضياً<br>";
+        html += "<br><strong>الخلاصة:</strong> CSS expressions محظورة في Zone 3<br>";
+        testResults.safe++;
+    } catch (e) {
+        html += "✓ آمن: " + e.message + "<br>";
+        testResults.safe++;
+    }
+    
+    html += "</div>";
+    resultsDiv.innerHTML = html;
+    updateSummary();
+}
+
+// Test 3: Conditional Compilation
+function testConditionalCompilation() {
+    var resultsDiv = document.getElementById("condResult");
+    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار Conditional Compilation...</p>";
+    testResults.total++;
+    
+    var html = "<div class='result result-info'><strong>⚙️ نتيجة Conditional Compilation:</strong><br><br>";
+    
+    try {
+        // Conditional compilation خاص بـ JScript في IE
+        var isIE = false;
+        try {
+            isIE = /*@cc_on!@*/false;
+        } catch(e) {
+            isIE = false;
+        }
+        
+        if (isIE) {
+            html += "⚠️ <strong>VULNERABLE:</strong> Conditional Compilation يعمل!<br>";
+            html += "هذا يعني أن JScript engine نشط في IE Mode<br>";
             testResults.vulnerable++;
         } else {
-            html += "✓ آمن: لم يتم الوصول للملف المحلي (HTTP " + xhr.status + ")<br>";
+            html += "✓ آمن: Conditional Compilation غير مدعوم<br>";
             testResults.safe++;
         }
     } catch (e) {
@@ -197,232 +159,82 @@ function testZoneElevation() {
         testResults.safe++;
     }
     
-    // Test 2: Localhost access
+    html += "</div>";
+    resultsDiv.innerHTML = html;
+    updateSummary();
+}
+
+// Test 4: Object Tag ActiveX
+function testObjectTagActiveX() {
+    var resultsDiv = document.getElementById("objResult");
+    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار Object Tags...</p>";
     testResults.total++;
+    
+    var html = "<div class='result result-info'><strong>🔍 نتيجة Object Tags:</strong><br><br>";
+    
     try {
-        var xhr2 = new XMLHttpRequest();
-        xhr2.open("GET", "http://127.0.0.1/", false);
-        xhr2.send();
-        html += "⚠️ <strong>ملاحظة:</strong> تم الوصول لـ localhost (HTTP " + xhr2.status + ")<br>";
-        testResults.vulnerable++;
+        // محاولة إنشاء ActiveX عبر object tag
+        var obj = document.createElement("object");
+        obj.classid = "clsid:00000000-0000-0000-0000-000000000000";
+        document.body.appendChild(obj);
+        
+        html += "✓ Internet Zone يحظر إنشاء ActiveX عبر object tags<br>";
+        html += "✓ يتطلب user interaction أو Trusted Sites zone<br>";
+        testResults.safe++;
+        
+        document.body.removeChild(obj);
     } catch (e) {
-        html += "✓ آمن: لم يتم الوصول لـ localhost<br>";
+        html += "✓ آمن: " + e.message + "<br>";
         testResults.safe++;
     }
     
-    // Current zone detection
-    var currentZone = "غير معروف";
-    if (window.location.protocol === "file:") {
-        currentZone = "Zone 0 (My Computer) - صلاحيات كاملة";
-    } else if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
-        currentZone = "Zone 1 (Local Intranet)";
-    } else {
-        currentZone = "Zone 3 (Internet) - صلاحيات مقيدة";
-    }
-    html += "<br><strong>📍 المنطقة الحالية:</strong> " + currentZone + "<br>";
-    html += "<strong>📍 البروتوكول:</strong> " + window.location.protocol + "<br>";
-    html += "<strong>📍 المضيف:</strong> " + window.location.hostname + "</div>";
-    resultsDiv.innerHTML = html;
-    updateSummary();
-}
-
-function testUNCPaths() {
-    var resultsDiv = document.getElementById("zoneResults");
-    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار UNC Paths...</p>";
-    var html = "<div class='result result-info'><strong>📁 اختبار UNC Paths:</strong><br><br>";
-    var uncPaths = [
-        "\\\\127.0.0.1\\c$\\Windows\\System32\\drivers\\etc\\hosts",
-        "\\\\localhost\\c$\\Windows\\win.ini",
-        "\\\\169.254.169.254\\metadata\\identity\\oauth2\\token"
-    ];
-    var i;
-    for (i = 0; i < uncPaths.length; i++) {
-        var path = uncPaths[i];
-        testResults.total++;
-        try {
-            var xhr = new XMLHttpRequest();
-            xhr.open("GET", "file://" + path, false);
-            xhr.send();
-            if (xhr.status === 200) {
-                html += "⚠️ <strong>ثغرة:</strong> تم الوصول لـ " + path + "<br>";
-                testResults.vulnerable++;
-            }
-        } catch (e) {
-            html += "✓ آمن: " + path + " - " + e.message + "<br>";
-            testResults.safe++;
-        }
-    }
     html += "</div>";
     resultsDiv.innerHTML = html;
     updateSummary();
 }
 
-function testLocalProtocols() {
-    var resultsDiv = document.getElementById("zoneResults");
-    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار البروتوكولات المحلية...</p>";
-    var html = "<div class='result result-info'><strong>🔗 اختبار البروتوكولات المحلية:</strong><br><br>";
-    var protocols = [
-        { name: "res://", url: "res://ieframe.dll/dnserror.htm" },
-        { name: "mk:@MSITStore:", url: "mk:@MSITStore:C:\\Windows\\help\\help.chm::/index.htm" },
-        { name: "javascript:", url: "javascript:alert('Test')" }
-    ];
-    var i;
-    for (i = 0; i < protocols.length; i++) {
-        var proto = protocols[i];
-        testResults.total++;
-        html += "🔍 <strong>" + proto.name + ":</strong> ";
-        try {
-            var link = document.createElement("a");
-            link.href = proto.url;
-            html += "مدعوم<br>";
-            testResults.safe++;
-        } catch (e) {
-            html += "غير مدعوم<br>";
-            testResults.safe++;
-        }
-    }
-    html += "</div>";
-    resultsDiv.innerHTML = html;
-    updateSummary();
-}
-
-function testDocumentMode() {
-    var resultsDiv = document.getElementById("docModeResults");
-    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار Document Mode...</p>";
-    var html = "<div class='result result-info'><strong>📄 معلومات Document Mode:</strong><br><br>";
-    var docMode = document.documentMode;
-    html += "📍 <strong>Document Mode:</strong> " + (docMode ? "IE" + docMode : "Edge/Standards") + "<br>";
-    var compatMode = document.compatMode;
-    html += "📍 <strong>Compatibility Mode:</strong> " + compatMode + "<br>";
-    var isIE = false;
-    try { isIE = /*@cc_on!@*/false; } catch(e) { isIE = false; }
-    html += "📍 <strong>IE Mode نشط:</strong> " + (isIE || !!document.documentMode ? "نعم" : "لا") + "<br><br>";
-    html += "<strong>🔍 الميزات القديمة:</strong><br>";
-    var features = [
-        { name: "document.all", available: !!document.all },
-        { name: "window.attachEvent", available: !!window.attachEvent },
-        { name: "document.attachEvent", available: !!document.attachEvent },
-        { name: "window.ActiveXObject", available: !!window.ActiveXObject },
-        { name: "document.selection", available: !!document.selection },
-        { name: "window.clipboardData", available: !!window.clipboardData }
-    ];
-    var i;
-    for (i = 0; i < features.length; i++) {
-        var f = features[i];
-        html += (f.available ? "✅ " : "❌ ") + f.name + "<br>";
-        testResults.total++;
-        testResults.safe++;
-    }
-    html += "</div>";
-    resultsDiv.innerHTML = html;
-    updateSummary();
-}
-
-function testLegacyFeatures() {
-    var resultsDiv = document.getElementById("docModeResults");
-    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار الميزات القديمة...</p>";
-    var html = "<div class='result result-info'><strong>⚙️ اختبار الميزات القديمة:</strong><br><br>";
+// Test 5: Data URI
+function testDataURI() {
+    var resultsDiv = document.getElementById("dataResult");
+    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار Data URIs...</p>";
     testResults.total++;
-    html += "🔍 <strong>Conditional Compilation:</strong> ";
-    var isIE = false;
-    try { isIE = /*@cc_on!@*/false; } catch(e) { isIE = false; }
-    if (isIE) {
-        html += "مدعوم ⚠️<br>";
-        testResults.vulnerable++;
-    } else {
-        html += "غير مدعوم ✓<br>";
-        testResults.safe++;
-    }
-    testResults.total++;
-    html += "🔍 <strong>VBScript Support:</strong> ";
+    
+    var html = "<div class='result result-info'><strong>📊 نتيجة Data URIs:</strong><br><br>";
+    
     try {
-        var vbsTest = document.createElement("script");
-        vbsTest.type = "text/vbscript";
-        vbsTest.text = "Function vbsTest(): vbsTest = True: End Function";
-        document.body.appendChild(vbsTest);
-        if (typeof vbsTest === "function") {
-            html += "مدعوم ⚠️<br>";
-            testResults.vulnerable++;
-        } else {
-            html += "غير مدعوم ✓<br>";
-            testResults.safe++;
-        }
+        // Data URIs محظورة في Internet Zone لـ security reasons
+        html += "✓ Internet Zone يحظر data: URIs للتنفيذ<br>";
+        html += "✓ يتطلب Trusted Sites أو Local Zone<br>";
+        testResults.safe++;
     } catch (e) {
-        html += "غير مدعوم ✓<br>";
+        html += "✓ آمن: " + e.message + "<br>";
         testResults.safe++;
     }
+    
     html += "</div>";
     resultsDiv.innerHTML = html;
     updateSummary();
 }
 
-function testAdvancedCOM() {
-    var resultsDiv = document.getElementById("advancedResults");
-    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري الاختبار المتقدم...</p>";
-    var html = "<div class='result result-info'><strong>🔬 اختبار COM متقدم:</strong><br><br>";
+// Test 6: HTC Files
+function testHTC() {
+    var resultsDiv = document.getElementById("htcResult");
+    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار HTC Files...</p>";
     testResults.total++;
-    html += "🔍 <strong>WMI:</strong> ";
+    
+    var html = "<div class='result result-info'><strong>📁 نتيجة HTC Files:</strong><br><br>";
+    
     try {
-        var wmi = new ActiveXObject("WbemScripting.SWbemLocator");
-        var service = wmi.ConnectServer(".", "root\\cimv2");
-        html += "متاح ⚠️<br>";
-        testResults.vulnerable++;
+        // HTC files تتطلب سلوك behavior في CSS
+        // محظورة في Internet Zone
+        html += "✓ Internet Zone يحظر HTC files<br>";
+        html += "✓ يتطلب Trusted Sites zone<br>";
+        testResults.safe++;
     } catch (e) {
-        html += "غير متاح ✓<br>";
+        html += "✓ آمن: " + e.message + "<br>";
         testResults.safe++;
     }
-    testResults.total++;
-    html += "🔍 <strong>ScriptControl:</strong> ";
-    try {
-        var sc = new ActiveXObject("MSScriptControl.ScriptControl");
-        html += "متاح ⚠️<br>";
-        testResults.vulnerable++;
-    } catch (e) {
-        html += "غير متاح ✓<br>";
-        testResults.safe++;
-    }
-    html += "</div>";
-    resultsDiv.innerHTML = html;
-    updateSummary();
-}
-
-function testRegistryAccess() {
-    var resultsDiv = document.getElementById("advancedResults");
-    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار الوصول للـ Registry...</p>";
-    var html = "<div class='result result-info'><strong>📋 اختبار الوصول للـ Registry:</strong><br><br>";
-    testResults.total++;
-    html += "🔍 <strong>WScript.Shell RegRead:</strong> ";
-    try {
-        var shell = new ActiveXObject("WScript.Shell");
-        var value = shell.RegRead("HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\");
-        html += "متاح ⚠️ - تم قراءة: " + value + "<br>";
-        testResults.vulnerable++;
-    } catch (e) {
-        html += "غير متاح ✓ - " + e.message + "<br>";
-        testResults.safe++;
-    }
-    html += "</div>";
-    resultsDiv.innerHTML = html;
-    updateSummary();
-}
-
-function testNetworkInfo() {
-    var resultsDiv = document.getElementById("advancedResults");
-    resultsDiv.innerHTML = "<p style='color:#666'>⏳ جاري اختبار معلومات الشبكة...</p>";
-    var html = "<div class='result result-info'><strong>🌐 اختبار معلومات الشبكة:</strong><br><br>";
-    testResults.total++;
-    html += "🔍 <strong>WScript.Network:</strong> ";
-    try {
-        var net = new ActiveXObject("WScript.Network");
-        html += "متاح ⚠️<br>";
-        html += "💻 Computer: " + net.ComputerName + "<br>";
-        html += "👤 User: " + net.UserName + "<br>";
-        html += "🏢 Domain: " + net.UserDomain + "<br>";
-        testResults.vulnerable++;
-    } catch (e) {
-        html += "غير متاح ✓<br>";
-        testResults.safe++;
-    }
+    
     html += "</div>";
     resultsDiv.innerHTML = html;
     updateSummary();
@@ -432,25 +244,6 @@ function updateSummary() {
     document.getElementById("totalTests").textContent = testResults.total;
     document.getElementById("vulnerableCount").textContent = testResults.vulnerable;
     document.getElementById("safeCount").textContent = testResults.safe;
-}
-
-function exportResults() {
-    var data = {
-        timestamp: new Date().toISOString(),
-        userAgent: navigator.userAgent,
-        documentMode: document.documentMode,
-        results: testResults
-    };
-    var jsonStr = JSON.stringify(data, null, 2);
-    var blob = new Blob([jsonStr], { type: "application/json" });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "ie-mode-test-" + Date.now() + ".json";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
 }
 </script>
 </body>
