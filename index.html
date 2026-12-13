@@ -1,0 +1,25 @@
+   <!DOCTYPE html>
+   <html>
+   <head>
+       <meta http-equiv="X-UA-Compatible" content="IE=11">
+       <title>Edge IE Mode PoC</title>
+   </head>
+   <body>
+       <h1>Testing IE Mode COM Objects</h1>
+       <button onclick="testActiveX()">Test WScript.Shell</button>
+       <div id="result1"></div>
+       
+       <script>
+           function testActiveX() {
+               try {
+                   var shell = new ActiveXObject("WScript.Shell");
+                   document.getElementById('result1').innerHTML = 
+                       '<p style="color:red">⚠️ VULNERABLE: WScript.Shell accessible!</p>';
+               } catch (e) {
+                   document.getElementById('result1').innerHTML = 
+                       '<p style="color:green">✓ Blocked: ' + e.message + '</p>';
+               }
+           }
+       </script>
+   </body>
+   </html>
