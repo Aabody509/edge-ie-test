@@ -1,1 +1,57 @@
-data:text/html,<html><head><meta http-equiv="X-UA-Compatible" content="IE=11"></head><body><script>try{var s=new ActiveXObject("WScript.Shell");alert("VULNERABLE: data: URL bypass!");}catch(e){alert("Blocked: "+e.message);}</script></body></html>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=11">
+    <title>IE Mode Test - Internet Zone</title>
+</head>
+<body>
+    <h1>Testing IE Mode from Internet Zone</h1>
+    
+    <h2>Test 1: WScript.Shell</h2>
+    <button onclick="testWScript()">Test WScript.Shell</button>
+    <div id="result1"></div>
+    
+    <h2>Test 2: ADODB.Stream</h2>
+    <button onclick="testADODB()">Test ADODB.Stream</button>
+    <div id="result2"></div>
+    
+    <h2>Test 3: FileSystemObject</h2>
+    <button onclick="testFSO()">Test FileSystemObject</button>
+    <div id="result3"></div>
+    
+    <script>
+        function testWScript() {
+            try {
+                var shell = new ActiveXObject("WScript.Shell");
+                document.getElementById('result1').innerHTML = 
+                    '<p style="color:red">⚠️ VULNERABLE: WScript.Shell accessible!</p>';
+            } catch (e) {
+                document.getElementById('result1').innerHTML = 
+                    '<p style="color:green">✓ Blocked: ' + e.message + '</p>';
+            }
+        }
+        
+        function testADODB() {
+            try {
+                var stream = new ActiveXObject("ADODB.Stream");
+                document.getElementById('result2').innerHTML = 
+                    '<p style="color:red">⚠️ VULNERABLE: ADODB.Stream accessible!</p>';
+            } catch (e) {
+                document.getElementById('result2').innerHTML = 
+                    '<p style="color:green">✓ Blocked: ' + e.message + '</p>';
+            }
+        }
+        
+        function testFSO() {
+            try {
+                var fso = new ActiveXObject("Scripting.FileSystemObject");
+                document.getElementById('result3').innerHTML = 
+                    '<p style="color:red">⚠️ VULNERABLE: FileSystemObject accessible!</p>';
+            } catch (e) {
+                document.getElementById('result3').innerHTML = 
+                    '<p style="color:green">✓ Blocked: ' + e.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>
